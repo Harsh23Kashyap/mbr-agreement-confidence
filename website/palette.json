@@ -1,0 +1,18 @@
+{"pairs": [
+ {"name": "light ink on paper", "fg": "#26241f", "bg": "#fbfaf6", "kind": "text"},
+ {"name": "light ink on sheet", "fg": "#26241f", "bg": "#f2f0e8", "kind": "text"},
+ {"name": "light pencil on paper", "fg": "#5c584e", "bg": "#fbfaf6", "kind": "text"},
+ {"name": "light pencil on sheet", "fg": "#5c584e", "bg": "#f2f0e8", "kind": "text"},
+ {"name": "light accent text on paper", "fg": "#487808", "bg": "#fbfaf6", "kind": "text"},
+ {"name": "light accent text on sheet", "fg": "#487808", "bg": "#f2f0e8", "kind": "text"},
+ {"name": "light rule and ticks on paper", "fg": "#8a8476", "bg": "#fbfaf6", "kind": "ui"},
+ {"name": "light rule and ticks on sheet", "fg": "#8a8476", "bg": "#f2f0e8", "kind": "ui"},
+ {"name": "dark ink on paper", "fg": "#ecebe4", "bg": "#1c1b17", "kind": "text"},
+ {"name": "dark ink on sheet", "fg": "#ecebe4", "bg": "#26241f", "kind": "text"},
+ {"name": "dark pencil on paper", "fg": "#b4afa3", "bg": "#1c1b17", "kind": "text"},
+ {"name": "dark pencil on sheet", "fg": "#b4afa3", "bg": "#26241f", "kind": "text"},
+ {"name": "dark accent text on paper", "fg": "#a6cf6a", "bg": "#1c1b17", "kind": "text"},
+ {"name": "dark accent text on sheet", "fg": "#a6cf6a", "bg": "#26241f", "kind": "text"},
+ {"name": "dark rule and ticks on paper", "fg": "#8c8778", "bg": "#1c1b17", "kind": "ui"},
+ {"name": "dark rule and ticks on sheet", "fg": "#8c8778", "bg": "#26241f", "kind": "ui"}
+]}

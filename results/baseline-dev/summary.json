@@ -1,0 +1,29 @@
+{
+ "n_problems": 50,
+ "n_seeds": 5,
+ "mean": {
+  "sample": 44.432,
+  "ml": 45.2,
+  "mall": 50.0,
+  "mbr_exec": 58.0
+ },
+ "sd_over_seeds": {
+  "sample": 0.8071678883602814,
+  "ml": 2.280350850198276,
+  "mall": 3.7416573867739413,
+  "mbr_exec": 1.4142135623730951
+ },
+ "problems": [
+  0,
+  49
+ ],
+ "distinct_programs_executed": 4143,
+ "exec_seconds": 232.7,
+ "python": "3.12.13",
+ "fidelity": {
+  "candidates_compared": 6250,
+  "agree": 6250,
+  "disagree": 0,
+  "released_unreadable": 0
+ }
+}

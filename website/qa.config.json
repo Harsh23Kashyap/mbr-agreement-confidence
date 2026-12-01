@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-077-bench"],
+  "steps": [
+    {"name": "choose task 180 draw 1 for case A", "actions": [{"select": ["#task-a", "180"]}, {"click": "[data-draw=a1]"}], "expect": [{"text": ["#case-a h3", "MBPP task 180, draw 1"]}]},
+    {"name": "compare with task 62 draw 1", "actions": [{"select": ["#task-b", "62"]}, {"click": "[data-draw=b1]"}], "expect": [{"text": ["#case-b h3", "MBPP task 62, draw 1"]}, {"text": ["#compare-line", "Winner A fails, winner B passes"]}]},
+    {"name": "open the saved draw", "actions": [{"click": "#open-saved"}], "expect": [{"text": ["#case-a h3", "MBPP task 260, draw 3"]}]},
+    {"name": "open methods", "actions": [{"click": "details summary"}], "expect": [{"visible": "details p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

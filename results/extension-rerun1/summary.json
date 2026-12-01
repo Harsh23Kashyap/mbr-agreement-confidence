@@ -1,0 +1,33 @@
+{
+ "n_problems": 450,
+ "n_seeds": 5,
+ "mean": {
+  "sample": 47.80622222222222,
+  "ml": 50.266666666666666,
+  "mall": 50.44444444444444,
+  "mbr_exec": 58.0
+ },
+ "sd_over_seeds": {
+  "sample": 0.3413495366524462,
+  "ml": 1.3184352865947855,
+  "mall": 0.860662965823871,
+  "mbr_exec": 0.47140452079103
+ },
+ "auroc_share": 0.759016400089197,
+ "auroc_avg_logprob": 0.6680443552474203,
+ "diff": 0.09097204484177668,
+ "ci95": [
+  0.04058108073244204,
+  0.14266484480001063
+ ],
+ "boot_kept": 2000,
+ "margin": 0.06,
+ "verdict": "supported",
+ "mechanism_share_auroc_ci95": [
+  0.7182885911435223,
+  0.8018127317691292
+ ],
+ "mechanism_pass": true,
+ "distinct_programs_executed": 37843,
+ "seconds": 2010.3
+}

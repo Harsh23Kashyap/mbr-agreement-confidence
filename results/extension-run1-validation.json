@@ -1,0 +1,252 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/extension-run1/records.jsonl": "9ea9734106dab8f0ded8a856b8329bc44cb7bb7f6433f2e95516a1b97fb7face",
+  "results/extension-run1/summary.json": "69573fd26c699c9b84efe4f431e56879c334a53ddf5dee1d8e3097db68bf6d6f"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "record count is 450 problems by 5 draws",
+   "ok": true,
+   "detail": "2250 of 2250"
+  },
+  {
+   "name": "cohort membership equals test indices 50 to 499 for every draw",
+   "ok": true,
+   "detail": "0 keys differ"
+  },
+  {
+   "name": "no development index 0 to 49 in the records",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "records in seed-major, problem-ascending order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "task_id equals problem index plus 11",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ml, mall, mbr_exec labels are 0 or 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sample accuracy is a multiple of 1/25 in [0, 1]",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "agreement share is a multiple of 1/25 in [0, 1]",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "share 0 only with a failing winner and 0 of 25 passing",
+   "ok": true,
+   "detail": "15 of 2250 records have share 0, on 4 problems"
+  },
+  {
+   "name": "all 25 pass implies every selector passes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "none of 25 pass implies every selector fails",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "winner log probabilities are finite and not positive, sum at or below mean",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "n_problems",
+   "ok": true,
+   "detail": "450 vs 450"
+  },
+  {
+   "name": "n_seeds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mean accuracy sample",
+   "ok": true,
+   "detail": "47.80266666666667 vs 47.80266666666667"
+  },
+  {
+   "name": "sd over draws sample",
+   "ok": true,
+   "detail": "0.3440011484333407 vs 0.3440011484333407"
+  },
+  {
+   "name": "mean accuracy ml",
+   "ok": true,
+   "detail": "50.266666666666666 vs 50.266666666666666"
+  },
+  {
+   "name": "sd over draws ml",
+   "ok": true,
+   "detail": "1.3184352865947855 vs 1.3184352865947855"
+  },
+  {
+   "name": "mean accuracy mall",
+   "ok": true,
+   "detail": "50.44444444444444 vs 50.44444444444444"
+  },
+  {
+   "name": "sd over draws mall",
+   "ok": true,
+   "detail": "0.860662965823871 vs 0.860662965823871"
+  },
+  {
+   "name": "mean accuracy mbr_exec",
+   "ok": true,
+   "detail": "58.0 vs 58.0"
+  },
+  {
+   "name": "sd over draws mbr_exec",
+   "ok": true,
+   "detail": "0.47140452079103 vs 0.47140452079103"
+  },
+  {
+   "name": "AUROC agreement share",
+   "ok": true,
+   "detail": "0.7588607107381053 vs 0.7588607107381053"
+  },
+  {
+   "name": "AUROC mean log probability",
+   "ok": true,
+   "detail": "0.6680443552474203 vs 0.6680443552474203"
+  },
+  {
+   "name": "primary endpoint difference",
+   "ok": true,
+   "detail": "0.09081635549068501 vs 0.09081635549068501"
+  },
+  {
+   "name": "bootstrap 95% interval",
+   "ok": true,
+   "detail": "[0.040419028914559285, 0.1425023227158313] vs [0.040419028914559285, 0.1425023227158313]"
+  },
+  {
+   "name": "bootstrap resamples kept",
+   "ok": true,
+   "detail": "2000"
+  },
+  {
+   "name": "mechanism interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "verdict follows the decision rule",
+   "ok": true,
+   "detail": "supported"
+  },
+  {
+   "name": "mechanism verdict",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "margin is the sealed 0.06",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seal hashes match results/freeze.json",
+   "ok": true,
+   "detail": "8 of 8 match"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder two records",
+   "rejected": true,
+   "failed_checks": [
+    "records in seed-major, problem-ascending order"
+   ]
+  },
+  {
+   "name": "score change: one failing winner's share set to 1.0",
+   "rejected": true,
+   "failed_checks": [
+    "AUROC agreement share",
+    "primary endpoint difference"
+   ]
+  },
+  {
+   "name": "swap log probabilities of a passing and a failing record",
+   "rejected": true,
+   "failed_checks": [
+    "AUROC mean log probability",
+    "primary endpoint difference"
+   ]
+  },
+  {
+   "name": "membership change: problem 499 relabelled as development problem 10",
+   "rejected": true,
+   "failed_checks": [
+    "cohort membership equals test indices 50 to 499 for every draw",
+    "no development index 0 to 49 in the records",
+    "records in seed-major, problem-ascending order"
+   ]
+  },
+  {
+   "name": "membership change: drop problem 250",
+   "rejected": true,
+   "failed_checks": [
+    "record count is 450 problems by 5 draws",
+    "cohort membership equals test indices 50 to 499 for every draw",
+    "records in seed-major, problem-ascending order",
+    "n_problems",
+    "mean accuracy sample",
+    "sd over draws sample",
+    "mean accuracy ml",
+    "sd over draws ml",
+    "mean accuracy mall",
+    "sd over draws mall",
+    "mean accuracy mbr_exec",
+    "sd over draws mbr_exec",
+    "AUROC agreement share",
+    "AUROC mean log probability",
+    "primary endpoint difference"
+   ]
+  },
+  {
+   "name": "label flip on one mbr_exec label",
+   "rejected": true,
+   "failed_checks": [
+    "mean accuracy mbr_exec",
+    "sd over draws mbr_exec",
+    "AUROC agreement share",
+    "AUROC mean log probability",
+    "primary endpoint difference"
+   ]
+  }
+ ],
+ "recomputed": {
+  "auroc_share": 0.7588607107381053,
+  "auroc_avg_logprob": 0.6680443552474203,
+  "primary_endpoint": 0.09081635549068501,
+  "ci95": [
+   0.040419028914559285,
+   0.1425023227158313
+  ],
+  "boot_kept": 2000,
+  "mechanism_share_auroc_ci95": [
+   0.7181929332098622,
+   0.8017551341534254
+  ],
+  "verdict": "supported",
+  "mechanism_pass": true
+ }
+}

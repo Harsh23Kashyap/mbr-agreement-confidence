@@ -1,0 +1,5 @@
+n_rec 250 pos 145 auroc share 0.694 auroc lp 0.666 diff 0.028 ci -0.153 0.2 2000
+150 projected half width 0.102
+250 projected half width 0.079
+350 projected half width 0.067
+450 projected half width 0.059

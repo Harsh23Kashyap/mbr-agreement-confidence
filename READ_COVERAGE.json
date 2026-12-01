@@ -1,0 +1,25 @@
+{
+  "paper": {"title": "Natural Language to Code Translation with Execution", "version": "arXiv 2204.11454v2", "url": "https://arxiv.org/abs/2204.11454", "pdf_sha256": "f127bfc23e1aedf72c4ec3a0d13d44d401e22c5a621eea241d6b4b0c6ee0c23c"},
+  "depth": "express",
+  "sections_read": ["Abstract", "1 Introduction", "2 Related Work", "3 Proposed Approach: MBR-EXEC", "4.1 Datasets and Evaluation Metrics", "4.2 Baselines", "4.3 Primary Results", "4.4 Analysis", "4.5 Oracle Performance", "5 Discussion", "Limitations"],
+  "pages_total": 14,
+  "pages_read": 9,
+  "pages_skimmed": 5,
+  "figures_total": 8,
+  "figures_inspected": ["Figure 2 (page 5, rendered as image; MBPP panel is the reproduced result)", "Table 2 (text)", "Table 3 (text)", "Figure 1 (caption and text)", "Figures 3 to 7 (captions and axis text only, not as images)"],
+  "code": {"repo": "https://github.com/facebookresearch/mbr-exec", "commit": "a6dd31183661f94d30021066e568e03759a788ae", "license": "MIT",
+    "files_read": [{"path": "sample_selectors.py", "lines": 297}, {"path": "execution.py", "lines": 121}]},
+  "excluded": [
+    {"path": "process_sql.py", "reason": "Spider only, not reproduced"},
+    {"path": "utils_sql.py", "reason": "Spider only, not reproduced"},
+    {"path": "collectors.py", "reason": "Codex sample collection; no model is called here"},
+    {"path": "sample_selectors.py lines 298-393", "reason": "NL2Bash and Spider selectors"},
+    {"path": "pages 10-14", "reason": "references and appendix (prompt examples, extra ablations), skimmed"}
+  ],
+  "open_questions": [
+    "Exact evaluation code in evaluate.py (evaluate_google_mbpp) not yet read; read it before writing the scorer.",
+    "Which folders in the release hold temperature 0.3 test-split samples, and how many seeds form the 125-sample pool per problem.",
+    "Release ships .pkl files (configs.pkl, exec.pkl); the reproduction should avoid unpickling them and re-execute from jsonl instead.",
+    "MBPP license not yet read from a LICENSE file."
+  ]
+}

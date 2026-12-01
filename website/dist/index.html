@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Execution agreement as a confidence signal for MBR-EXEC</title>
+  <meta name="description" content="An independent replay of MBR-EXEC on released Codex samples for MBPP, and a test of whether agreement among samples tells right selections from wrong ones.">
+  <script type="module" crossorigin src="/mbr-agreement-confidence/assets/main-x6yCLq0e.js"></script>
+  <link rel="stylesheet" crossorigin href="/mbr-agreement-confidence/assets/main-DgkljXXh.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. The page needs data.json from the same folder; check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+
+      <header class="board">
+        <div class="board-text">
+          <p class="kicker">Natural Language to Code Translation with Execution (Shi, Fried, Ghazvininejad, Zettlemoyer and Wang, EMNLP)</p>
+          <h1>When sampled programs agree on an output, is the agreed program more likely to be right?</h1>
+          <dl class="pair-list lead-facts">
+            <dt>What the paper showed</dt>
+            <dd>Running every sampled program on a test input and keeping the one whose output most others share (MBR-EXEC) beats picking by model likelihood. On MBPP the paper reports execution accuracy of 58.2 over 500 test problems.</dd>
+            <dt>What we found</dt>
+            <dd data-claim="primary-endpoint-auroc-difference"></dd>
+            <dt>Control</dt>
+            <dd data-claim="C-control-logprob"></dd>
+          </dl>
+        </div>
+        <figure class="sheet saved" aria-labelledby="saved-cap">
+          <figcaption id="saved-cap"><span class="label">Saved draw</span> <span id="saved-title" class="mono"></span></figcaption>
+          <div id="saved-tally"></div>
+          <p id="saved-note" class="note"></p>
+          <button id="open-saved" type="button" class="primary">Open this draw in the bench</button>
+        </figure>
+      </header>
+
+      <section class="halves" aria-label="The paper and our study">
+        <article class="half">
+          <h2>The paper: MBR-EXEC on MBPP with Codex samples</h2>
+          <p>The paper asks how to choose one program when a code model returns many. Likelihood ranking often picks a fluent program that does the wrong thing. MBR-EXEC runs every sample on the problem's test inputs, without looking at the expected outputs, and keeps the program whose outputs match those of the most other samples. Ties go to the higher log probability.</p>
+          <h3>Reported on all 500 MBPP test problems</h3>
+          <p>The paper's main results table gives MBR-EXEC 58.2 and a single random sample 47.7, with Codex (code-davinci-001) samples. We used the released set at the temperature of that table. The authors released the sampled programs and their log probabilities with MIT-licensed code.</p>
+        </article>
+        <article class="half">
+          <h2>Our replay: the released samples re-executed on 450 held-out problems</h2>
+          <p>No model was sampled. We re-ran the released programs in a sandbox on a laptop and re-scored them with code written after the paper's description. Label: released-output replay, actual local execution.</p>
+          <h3>Accuracy on 450 problems by 5 draws</h3>
+          <p data-claim="C-baseline"></p>
+          <p data-claim="secondary-single-sample-accuracy"></p>
+          <h3>Pass labels on the 50-problem development slice</h3>
+          <p data-claim="C-label-agreement"></p>
+        </article>
+      </section>
+
+      <section class="extension" aria-labelledby="ext-h">
+        <h2 id="ext-h">Our extension: agreement share against log probability, 450 problems by 5 draws</h2>
+        <p>MBR-EXEC already counts how many samples agree with its pick. We asked whether that count, as a share, also says how likely the pick is to pass all its assertions, and compared it with the pick's own mean token log probability. The test was sealed before the run: supported if the 95% interval of the AUROC difference stays above zero.</p>
+        <div class="stack-grid results">
+          <div class="sheet result"><h3>Primary result</h3><p data-claim="primary-endpoint-auroc-difference"></p></div>
+          <div class="sheet result"><h3>Mechanism check</h3><p data-claim="mechanism-check-share-auroc"></p></div>
+          <div class="sheet result"><h3>Separate validator</h3><p data-claim="C-validator"></p></div>
+          <div class="sheet result"><h3>Clean rerun</h3><p data-claim="C-rerun-nonmatch"></p></div>
+        </div>
+      </section>
+
+      <section class="bench" aria-labelledby="bench-h">
+        <h2 id="bench-h">Draw bench: one saved selection at a time</h2>
+        <p>Pick an MBPP task and a draw. The sheet shows the saved record for that draw: how many sampled programs agreed with the winner, how many passed, whether the winner passed, and the winner's mean log probability. Pick a second draw to compare, then export both as a case card that <code>website/tools/check_export.py</code> checks against the records.</p>
+        <div class="bench-grid">
+          <fieldset class="controls">
+            <legend>Case A</legend>
+            <label for="task-a">MBPP task</label>
+            <select id="task-a"></select>
+            <div class="draws" role="radiogroup" aria-label="Draw for case A" id="draws-a"></div>
+          </fieldset>
+          <fieldset class="controls">
+            <legend>Case B, to compare</legend>
+            <label for="task-b">MBPP task</label>
+            <select id="task-b"></select>
+            <div class="draws" role="radiogroup" aria-label="Draw for case B" id="draws-b"></div>
+          </fieldset>
+        </div>
+        <div class="bench-grid">
+          <article class="sheet evidence" id="case-a" aria-live="polite"></article>
+          <article class="sheet evidence" id="case-b" aria-live="polite"></article>
+        </div>
+        <p id="compare-line" class="compare-line" aria-live="polite"></p>
+        <div class="actions">
+          <button id="play" type="button">Count the agreeing ticks</button>
+          <button id="pause" type="button">Pause</button>
+          <span id="playstate" class="note" aria-live="polite">paused</span>
+          <button id="export" type="button" class="primary">Export case card</button>
+        </div>
+      </section>
+
+      <section class="chart" aria-labelledby="chart-h">
+        <h2 id="chart-h">ROC on 450 problems by 5 draws: agreement share against mean log probability</h2>
+        <p>Each curve ranks the 2,250 selections by one score and traces how many passing winners (up) are found for each wrong winner admitted (right). The olive curve is agreement share, the dashed grey curve is mean token log probability. The grey diagonal is a score with no information about the outcome.</p>
+        <div class="scroll-region" role="region" aria-label="ROC chart" tabindex="0">
+          <svg id="roc" viewBox="0 0 440 440" role="img" aria-labelledby="roc-title roc-desc"><title id="roc-title">ROC curves for two confidence scores</title><desc id="roc-desc">Agreement share lies above mean log probability over most of the range.</desc></svg>
+        </div>
+        <p class="note" data-claim="C-control-logprob"></p>
+      </section>
+
+      <section class="more" aria-label="Details">
+        <details>
+          <summary>Methods</summary>
+          <p>For each of the 450 held-out problems and each of 5 draws, the scripts take a random subset of the released candidates, execute each one in a macOS sandbox with network access denied and a time limit, and pick the MBR-EXEC winner by matches on the first test input. Agreement share is the number of samples whose first-input output equals the winner's, the winner included, over the draw size. AUROC is computed by Mann-Whitney with ties as one half, and the interval by a problem-level bootstrap, so the 5 draws of one problem move together.</p>
+        </details>
+        <details>
+          <summary>Reproduction: how close we came</summary>
+          <p data-claim="C-baseline"></p>
+          <p>One difference in setup: the paper's Figure 2a shows MALL below ML, while our two values are close and in the other order. Our draws were written fresh after the reference code and were not checked against the authors' draws, and our Python version may differ from theirs.</p>
+        </details>
+        <details>
+          <summary>Limits and what was not run</summary>
+          <ul>
+            <li>One dataset (MBPP), one model (code-davinci-001), one temperature, the first test input only.</li>
+            <li>AUROC measures ranking, not calibration. Whether a share threshold gives a usable accept rate was not measured.</li>
+            <li>The comparison is against log probability only, not against a problem-difficulty or executability baseline.</li>
+            <li data-claim="C-unrun"></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Evidence behind each statement</summary>
+          <ul id="evidence-list"></ul>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>Paper: Shi et al., Natural Language to Code Translation with Execution, <a href="https://arxiv.org/abs/2204.11454">arXiv, version two</a>.</li>
+            <li>Code: <a href="https://github.com/facebookresearch/mbr-exec">facebookresearch/mbr-exec</a> at commit a6dd311, MIT license. The released samples archive has no license file of its own.</li>
+            <li>MBPP: the mbpp folder of <a href="https://github.com/google-research/google-research/tree/master/mbpp">google-research</a> at commit 64170b92; the repository license is Apache, and the mbpp readme names no separate license.</li>
+            <li>Design review list: Unslop by Damir Sokolovsky, Creative Commons Attribution, commit 620163e.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Natural Language to Code Translation with Execution; not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/mbr-agreement-confidence">Source and supplied research evidence</a></p></body>
+</html>

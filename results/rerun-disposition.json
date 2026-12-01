@@ -1,0 +1,19 @@
+{
+ "disposition": "non-match reported",
+ "summary": "The clean rerun did not match the first run under the exact rule: 7 record fields on 3 of 450 problems (170, 473, 496) differ, 6 agreement shares by 1/25 and 1 single-sample accuracy by 2/25. No ml, mall or mbr_exec pass label changed. AUROC agreement share, the AUROC difference, both intervals, and single-sample mean and sd differ beyond 1e-9 (difference 0.0908 vs 0.0910; interval 0.0404 to 0.1425 vs 0.0406 to 0.1427). Verdict supported and mechanism pass in both runs. With the 3 problems removed, both runs give the identical difference 0.0902, interval 0.0373 to 0.1408 (results/rerun-sensitivity.json). Cause not established; a candidate outcome that changes between runs, such as a timeout near the 10 s limit while other heavy jobs shared the machine, is the protocol's named suspect and is unverified. Not retried.",
+ "affected_claims": [
+  "primary-endpoint-auroc-difference",
+  "mechanism-check-share-auroc",
+  "secondary-single-sample-accuracy"
+ ],
+ "unaffected": [
+  "mbr_exec, ml and mall accuracy (every pass label identical)",
+  "AUROC mean log probability"
+ ],
+ "note_for_claims_stage": "claims.json does not exist yet; these ids name the affected results and must be mapped to the claim ids written later.",
+ "evidence": [
+  "results/rerun.json",
+  "results/rerun-sensitivity.json",
+  "results/extension-rerun1-validation.json"
+ ]
+}

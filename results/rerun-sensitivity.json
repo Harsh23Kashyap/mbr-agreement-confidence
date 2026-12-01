@@ -1,0 +1,45 @@
+{
+ "label": "rerun sensitivity, outcome-flip problems removed",
+ "removed_problems": [
+  170,
+  473,
+  496
+ ],
+ "run": {
+  "records": 2235,
+  "problems": 447,
+  "auroc_share": 0.7585586954735891,
+  "auroc_avg_logprob": 0.6683734494372793,
+  "diff": 0.09018524603630984,
+  "ci95": [
+   0.037304383899466775,
+   0.14078938867802637
+  ],
+  "boot_kept": 2000,
+  "verdict": "supported",
+  "mechanism_share_auroc_ci95": [
+   0.7167589687694853,
+   0.8010083906228918
+  ],
+  "mechanism_pass": true
+ },
+ "rerun": {
+  "records": 2235,
+  "problems": 447,
+  "auroc_share": 0.7585586954735891,
+  "auroc_avg_logprob": 0.6683734494372793,
+  "diff": 0.09018524603630984,
+  "ci95": [
+   0.037304383899466775,
+   0.14078938867802637
+  ],
+  "boot_kept": 2000,
+  "verdict": "supported",
+  "mechanism_share_auroc_ci95": [
+   0.7167589687694853,
+   0.8010083906228918
+  ],
+  "mechanism_pass": true
+ },
+ "matched_within_1e-9": true
+}
